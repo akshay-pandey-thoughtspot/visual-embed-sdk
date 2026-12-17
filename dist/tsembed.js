@@ -1,4 +1,4 @@
-/* @thoughtspot/visual-embed-sdk version 1.55.1-pr810.1 */
+/* @thoughtspot/visual-embed-sdk version 1.55.1-pr810.2 */
 'use client';
 (function (global, factory) {
     typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports) :
@@ -9076,7 +9076,7 @@
         TableContentDensity["Compact"] = "COMPACT";
     })(exports.TableContentDensity || (exports.TableContentDensity = {}));
 
-    var version$1="1.55.1-pr810.1";var pkg = {version:version$1};
+    var version$1="1.55.1-pr810.2";var pkg = {version:version$1};
 
     const { version } = pkg;
 

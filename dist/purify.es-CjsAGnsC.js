@@ -1,4 +1,4 @@
-/* @thoughtspot/visual-embed-sdk version 1.55.1-pr810.1 */
+/* @thoughtspot/visual-embed-sdk version 1.55.1-pr810.2 */
 'use client';
 /*! @license DOMPurify 3.4.17 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.17/LICENSE */
 function _arrayLikeToArray(r, a) {

@@ -1,4 +1,4 @@
-/* @thoughtspot/visual-embed-sdk version 1.55.1-pr810.1 */
+/* @thoughtspot/visual-embed-sdk version 1.55.1-pr810.2 */
 'use client';
 function _mergeNamespaces(n, m) {
     m.forEach(function (e) {
@@ -9070,7 +9070,7 @@ var TableContentDensity;
     TableContentDensity["Compact"] = "COMPACT";
 })(TableContentDensity || (TableContentDensity = {}));
 
-var version$1="1.55.1-pr810.1";var pkg = {version:version$1};
+var version$1="1.55.1-pr810.2";var pkg = {version:version$1};
 
 const { version } = pkg;
 
@@ -12628,7 +12628,7 @@ class AnswerService {
     async getTML() {
         const { object } = await this.executeQuery(getAnswerTML, {});
         const edoc = object[0].edoc;
-        const YAML = await import('./index-5e0wR-o1.js');
+        const YAML = await import('./index-D-W8tQeN.js');
         const parsedDoc = YAML.parse(edoc);
         return {
             answer: {
@@ -27735,7 +27735,7 @@ class LiveboardEmbed extends V1Embed {
             // DOMPurify is loaded on demand so its ~8kB (gzipped) only ships to
             // consumers that opt into the preview loader, keeping it out of the
             // main bundle for everyone else.
-            const { default: DOMPurify } = await import('./purify.es-BXZaEI0L.js');
+            const { default: DOMPurify } = await import('./purify.es-CjsAGnsC.js');
             previewDiv.innerHTML = DOMPurify.sanitize(preview.vizContent);
             this.hostElement.appendChild(previewDiv);
             this.hostElement.style.position = 'relative';

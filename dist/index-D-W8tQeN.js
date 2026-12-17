@@ -1,4 +1,4 @@
-/* @thoughtspot/visual-embed-sdk version 1.55.1-pr810.1 */
+/* @thoughtspot/visual-embed-sdk version 1.55.1-pr810.2 */
 'use client';
 const ALIAS = Symbol.for('yaml.alias');
 const DOC = Symbol.for('yaml.document');
