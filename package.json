@@ -1,6 +1,6 @@
 {
     "name": "@thoughtspot/visual-embed-sdk",
-    "version": "1.55.1",
+    "version": "1.55.1-pr810.1",
     "description": "ThoughtSpot Embed SDK",
     "module": "lib/src/index.js",
     "main": "dist/tsembed.js",
@@ -74,8 +74,7 @@
         "check-size": "npm run build && size-limit",
         "publish-dev": "npm publish --tag dev",
         "publish-prod": "npm publish --tag latest",
-        "dev": "vite -c vite.local.config.ts",
-        "prepare": "husky"
+        "dev": "vite -c vite.local.config.ts"
     },
     "lint-staged": {
         "src/**/*.{ts,tsx,js,jsx}": "eslint --fix"

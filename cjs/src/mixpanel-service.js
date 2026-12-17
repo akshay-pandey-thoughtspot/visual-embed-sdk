@@ -1,0 +1,107 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.testResetMixpanel = exports.initMixpanel = exports.uploadMixpanelEvent = exports.MIXPANEL_EVENT = exports.EndPoints = void 0;
+const tslib_1 = require("tslib");
+const mixpanel = tslib_1.__importStar(require("mixpanel-browser"));
+const logger_1 = require("./utils/logger");
+const errors_1 = require("./errors");
+const sdk_version_1 = require("./utils/sdk-version");
+exports.EndPoints = {
+    CONFIG: '/callosum/v1/system/config',
+};
+// Needed to avoid error in CJS builds on some bundlers.
+const mixpanelLib = mixpanel.default || mixpanel;
+let mixpanelInstance;
+/**
+ * Enum of mixpanel events
+ * @hidden
+ */
+exports.MIXPANEL_EVENT = {
+    VISUAL_SDK_RENDER_START: 'visual-sdk-render-start',
+    VISUAL_SDK_CALLED_INIT: 'visual-sdk-called-init',
+    VISUAL_SDK_INIT_ACTIONS: 'visual-sdk-init-actions',
+    VISUAL_SDK_RENDER_COMPLETE: 'visual-sdk-render-complete',
+    VISUAL_SDK_RENDER_FAILED: 'visual-sdk-render-failed',
+    VISUAL_SDK_TRIGGER: 'visual-sdk-trigger',
+    VISUAL_SDK_ON: 'visual-sdk-on',
+    VISUAL_SDK_IFRAME_LOAD_PERFORMANCE: 'visual-sdk-iframe-load-performance',
+    VISUAL_SDK_EMBED_CREATE: 'visual-sdk-embed-create',
+    VERCEL_INTEGRATION_COMPLETED: 'vercel-integration-completed',
+    VISUAL_SDK_RENDER_CALLED: 'visual-sdk-render-called',
+    VISUAL_SDK_PRE_RENDER: 'visual-sdk-pre-render',
+    VISUAL_SDK_SHOW_PRE_RENDER: 'visual-sdk-show-pre-render',
+    VISUAL_SDK_HIDE_PRE_RENDER: 'visual-sdk-hide-pre-render',
+    VISUAL_SDK_CUSTOMIZATIONS: 'visual-sdk-customizations',
+};
+let isMixpanelInitialized = false;
+let eventQueue = [];
+/**
+ * Pushes the event with its Property key-value map to mixpanel.
+ * @param eventId
+ * @param eventProps
+ */
+function uploadMixpanelEvent(eventId, eventProps = {}) {
+    if (!isMixpanelInitialized) {
+        eventQueue.push({ eventId, eventProps });
+        return;
+    }
+    mixpanelInstance.track(eventId, eventProps);
+}
+exports.uploadMixpanelEvent = uploadMixpanelEvent;
+/**
+ *
+ */
+function emptyQueue() {
+    if (!isMixpanelInitialized) {
+        return;
+    }
+    eventQueue.forEach((event) => {
+        uploadMixpanelEvent(event.eventId, event.eventProps);
+    });
+    eventQueue = [];
+}
+/**
+ *
+ * @param sessionInfo
+ */
+function initMixpanel(sessionInfo) {
+    var _a;
+    if (!sessionInfo || !sessionInfo.mixpanelToken) {
+        logger_1.logger.error(errors_1.ERROR_MESSAGE.MIXPANEL_TOKEN_NOT_FOUND);
+        return;
+    }
+    // On a public cluster the user is anonymous, so don't set the identify to
+    // userGUID
+    const isPublicCluster = !!sessionInfo.isPublicUser;
+    const token = sessionInfo.mixpanelToken;
+    try {
+        if (token) {
+            mixpanelInstance = mixpanelLib.init(token, undefined, 'tsEmbed');
+            if (!isPublicCluster) {
+                mixpanelInstance.identify(sessionInfo.userGUID);
+            }
+            mixpanelInstance.register_once({
+                clusterId: sessionInfo.clusterId,
+                clusterName: sessionInfo.clusterName,
+                releaseVersion: sessionInfo.releaseVersion,
+                hostAppUrl: ((_a = window === null || window === void 0 ? void 0 : window.location) === null || _a === void 0 ? void 0 : _a.host) || '',
+                sdkVersion: sdk_version_1.version,
+            });
+            isMixpanelInitialized = true;
+            emptyQueue();
+        }
+    }
+    catch (e) {
+        logger_1.logger.error('Error initializing mixpanel', e);
+    }
+}
+exports.initMixpanel = initMixpanel;
+/**
+ *
+ */
+function testResetMixpanel() {
+    isMixpanelInitialized = false;
+    eventQueue = [];
+}
+exports.testResetMixpanel = testResetMixpanel;
+//# sourceMappingURL=mixpanel-service.js.map
